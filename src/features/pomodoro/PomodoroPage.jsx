@@ -1,3 +1,4 @@
+import './pomodoro.css';
 import { usePomodoro } from './hooks/usePomodoro';
 import ModeSelector from './components/ModeSelector';
 import TimerDisplay from './components/TimerDisplay';
