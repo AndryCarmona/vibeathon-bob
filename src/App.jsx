@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Home from './components/Home.jsx'
 import Agenda from './components/Agenda.jsx'
+import RescateModule from './features/rescate-semestre/components/RescateModule.jsx'
 import { usePlans } from './hooks/usePlans.js'
 
 function IconHome() {
@@ -21,14 +22,24 @@ function IconCalendar() {
   )
 }
 
+function IconRescate() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <path d="M22 10v6M2 10l10-7 10 7" />
+      <path d="M6 10v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8" />
+      <path d="M9 21v-6a3 3 0 0 1 6 0v6" />
+    </svg>
+  )
+}
+
 const NAV_ITEMS = [
-  { id: 'home',   label: 'Inicio', Icon: IconHome },
-  { id: 'agenda', label: 'Agenda', Icon: IconCalendar },
+  { id: 'home',    label: 'Inicio',  Icon: IconHome },
+  { id: 'agenda',  label: 'Agenda',  Icon: IconCalendar },
+  { id: 'rescate', label: 'Rescate', Icon: IconRescate },
 ]
 
 export default function App() {
   const [tab, setTab] = useState('home')
-  // agendaFormOpen: controla si el formulario inline de Agenda está abierto
   const [agendaFormOpen, setAgendaFormOpen] = useState(false)
   const { plans, addPlan, toggleSession, deletePlan } = usePlans()
 
@@ -37,13 +48,11 @@ export default function App() {
     setAgendaFormOpen(false)
   }
 
-  // "Crear primer plan" en Inicio → va a Agenda con formulario abierto
   function handleNewPlanFromHome() {
     setTab('agenda')
     setAgendaFormOpen(true)
   }
 
-  // Al cambiar de tab manualmente, cierra el formulario si se aleja de Agenda
   function handleTabChange(id) {
     setTab(id)
     if (id !== 'agenda') setAgendaFormOpen(false)
@@ -92,6 +101,9 @@ export default function App() {
             onOpenForm={() => setAgendaFormOpen(true)}
             onCloseForm={() => setAgendaFormOpen(false)}
           />
+        )}
+        {tab === 'rescate' && (
+          <RescateModule />
         )}
       </div>
 
