@@ -1,0 +1,252 @@
+/* ─── Layout ───────────────────────────────────────────────────────────────── */
+
+.pomodoro-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: 56px 24px 64px;
+  min-height: 100svh;
+  box-sizing: border-box;
+}
+
+.pomodoro-page h1 {
+  margin: 0;
+}
+
+.pomodoro-page__title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0;
+}
+
+.pomodoro-page__cycles {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.pomodoro-page__cycles strong {
+  color: var(--text-h);
+}
+
+/* ─── Mode selector ─────────────────────────────────────────────────────────── */
+
+.mode-selector {
+  display: flex;
+  gap: 4px;
+  background: var(--code-bg);
+  border-radius: 10px;
+  padding: 4px;
+}
+
+.mode-btn {
+  font-size: 14px;
+  font-family: var(--sans);
+  font-weight: 500;
+  padding: 6px 16px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.mode-btn:hover {
+  color: var(--text-h);
+}
+
+.mode-btn--active {
+  background: var(--bg);
+  color: var(--accent);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+/* ─── Timer display ─────────────────────────────────────────────────────────── */
+
+.timer-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.timer-mode {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin: 0;
+}
+
+.timer-time {
+  font-size: clamp(72px, 18vw, 112px);
+  font-weight: 300;
+  letter-spacing: -4px;
+  color: var(--text-h);
+  margin: 0;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Controls ──────────────────────────────────────────────────────────────── */
+
+.timer-controls {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 10px 28px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.btn-start {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-start:hover {
+  background: color-mix(in srgb, var(--accent) 85%, black);
+  box-shadow: 0 4px 14px rgba(170, 59, 255, 0.35);
+}
+
+.btn-pause {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-color: var(--accent-border);
+}
+
+.btn-pause:hover {
+  background: color-mix(in srgb, var(--accent-bg) 70%, var(--accent));
+}
+
+.btn-reset {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-reset:hover {
+  border-color: var(--text);
+  color: var(--text-h);
+}
+
+/* ─── Break & relaxation ────────────────────────────────────────────────────── */
+
+.break-relaxation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 640px;
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: 16px;
+  padding: 32px 24px;
+  box-sizing: border-box;
+}
+
+.break-relaxation__title {
+  margin: 0;
+  font-size: 22px;
+  color: var(--text-h);
+}
+
+.break-relaxation__subtitle {
+  color: var(--text);
+  font-size: 15px;
+}
+
+.youtube-player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+}
+
+.youtube-player iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.youtube-player-error {
+  color: var(--text);
+  font-size: 14px;
+}
+
+/* ─── Custom URL input ──────────────────────────────────────────────────────── */
+
+.break-relaxation__custom {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.break-relaxation__custom-label {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.custom-url-input {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.custom-url-input__field {
+  flex: 1;
+  font-family: var(--sans);
+  font-size: 14px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--text-h);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.custom-url-input__field:focus {
+  border-color: var(--accent);
+}
+
+.btn-load {
+  background: var(--accent);
+  color: #fff;
+  padding: 8px 18px;
+  font-size: 14px;
+}
+
+.btn-load:hover {
+  background: color-mix(in srgb, var(--accent) 85%, black);
+}
+
+.btn-reset-video {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+  font-size: 13px;
+  padding: 6px 14px;
+}
+
+.btn-reset-video:hover {
+  border-color: var(--text);
+  color: var(--text-h);
+}
